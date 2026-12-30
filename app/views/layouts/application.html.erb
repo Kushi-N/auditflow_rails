@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="en"><head><title>AuditFlow AI</title><meta name="viewport" content="width=device-width,initial-scale=1"><%= csrf_meta_tags %><%= csp_meta_tag %><%= stylesheet_link_tag "application", "data-turbo-track": "reload" %></head>
+<body><header><div class="wrap nav"><strong>◈ AuditFlow AI</strong><nav><% if current_user %><%= link_to "Audits", audits_path %><%= link_to "Checklists", checklists_path %><% if current_user.admin? %><%= link_to "Users", users_path %><% end %><span><%= current_user.name %> · <%= current_user.role %></span><%= button_to "Sign out", logout_path, method: :delete, class: "small" %><% end %></nav></div></header>
+<main class="wrap"><% flash.each do |kind, message| %><div class="flash <%= kind %>"><%= message %></div><% end %><%= yield %></main>
+<footer class="wrap">AuditFlow AI · Human approval required for all AI suggestions</footer></body></html>

@@ -1,0 +1,1 @@
+<div class="hero"><h1>Users</h1><%= link_to "New user", new_user_path, class: "button" %></div><section><table><tr><th>Name</th><th>Email</th><th>Role</th></tr><% @users.each do |u| %><tr><td><%= u.name %></td><td><%= u.email %></td><td><span class="tag"><%= u.role %></span></td></tr><% end %></table></section>
